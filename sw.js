@@ -1,5 +1,5 @@
 /* قیمت‌چاپ — Service Worker for offline use */
-const VERSION = "v0.2.0-1";
+const VERSION = "v0.2.0-2";
 const APP_CACHE = `gheymat-chap-app-${VERSION}`;
 
 // Local files: paths are relative to this file, so it works on GitHub Pages sub-paths.
@@ -14,6 +14,7 @@ const APP_SHELL = [
   "./vendor/JsBarcode.all.min.js",
   "./vendor/fonts/Vazirmatn-wght.woff2",
   "./assets/gheymat-chap-mark.png",
+  "./assets/gheymat-chap-logo.svg",
   "./assets/dari-community-mark.png",
   "./assets/favicon.ico",
   "./assets/favicon-16x16.png",
