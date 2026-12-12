@@ -58,7 +58,7 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!saved || !Array.isArray(saved.products)) return;
       state.products = saved.products.filter(p => p && typeof p.name === "string" && Number.isSafeInteger(p.price) && Number.isSafeInteger(p.quantity));
-      state.currency = saved.currency === "دالر" ? "دالر" : "افغانی";
+      state.currency = ["افغانی", "دالر", "تومان"].includes(saved.currency) ? saved.currency : "افغانی";
       state.template = ["classic","dark","soft"].includes(saved.template) ? saved.template : "classic";
       state.showCurrency = saved.showCurrency !== false;
     } catch (_) { state.products = []; }
