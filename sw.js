@@ -1,6 +1,6 @@
 /* قیمت‌چاپ — Service Worker for offline use */
 // Change this name whenever files change so installed apps pick up the update.
-const APP_CACHE = "gheymat-chap-app-3";
+const APP_CACHE = "gheymat-chap-app-4";
 
 // Local files: paths are relative to this file, so it works on GitHub Pages sub-paths.
 const APP_SHELL = [
