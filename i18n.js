@@ -7,7 +7,12 @@
       title: "قیمت‌چاپ | برچسب قیمت، آماده چاپ",
       skip: "رفتن به فورم",
       appName: "قیمت‌چاپ", tagline: "برچسب قیمت، آماده چاپ.",
-      offline: "آفلاین", install: "نصب برنامه", version: "نسخه",
+      offline: "آفلاین", install: "نصب برنامه",
+      bannerTitle: "قیمت‌چاپ را روی دستگاه خود نصب کنید",
+      bannerCopy: "باز شدن سریع از صفحهٔ اصلی و کار کامل بدون انترنت.",
+      heroStart: "شروع ساخت برچسب", heroInstall: "نصب رایگان برنامه",
+      dismiss: "بستن", themeToggle: "تغییر حالت روشن و تاریک",
+      iosTitle: "نصب روی آیفون", iosSteps: "دکمهٔ «اشتراک‌گذاری» را بزنید و سپس «Add to Home Screen» را انتخاب کنید.", gotIt: "فهمیدم",
       eyebrow: "ابزار رایگان برای دکان‌ها",
       heroTitle1: "برچسب قیمت کالاهایت را", heroTitle2: "به‌سادگی آماده چاپ کن.",
       heroCopy: "کالاها را اضافه کن، پیش‌نمایش بگیر و برچسب‌ها را روی کاغذ A4 چاپ کن.",
@@ -56,7 +61,12 @@
       title: "قیمت‌چاپ | د بیې لیبل، د چاپ لپاره چمتو",
       skip: "فورمې ته ورشئ",
       appName: "قیمت‌چاپ", tagline: "د بیې لیبل، د چاپ لپاره چمتو.",
-      offline: "آفلاین", install: "اپ نصب کړئ", version: "نسخه",
+      offline: "آفلاین", install: "اپ نصب کړئ",
+      bannerTitle: "قیمت‌چاپ په خپله وسیله کې نصب کړئ",
+      bannerCopy: "له کور پاڼې ژر پرانیستل کېږي او پرته له انټرنېټه بشپړ کار کوي.",
+      heroStart: "د لیبل جوړول پیل کړئ", heroInstall: "اپ وړیا نصب کړئ",
+      dismiss: "بندول", themeToggle: "د رڼا او تیاره حالت بدلول",
+      iosTitle: "په آیفون کې نصب", iosSteps: "د «شریکول» تڼۍ کېکاږئ او بیا «Add to Home Screen» وټاکئ.", gotIt: "پوه شوم",
       eyebrow: "د دوکانونو لپاره وړیا وسیله",
       heroTitle1: "د خپلو توکو د بیې لیبلونه", heroTitle2: "په اسانۍ سره چاپ ته چمتو کړه.",
       heroCopy: "توکي ور اضافه کړه، مخکتنه یې وګوره او لیبلونه په A4 کاغذ چاپ کړه.",
@@ -123,6 +133,7 @@
     document.documentElement.dir = "rtl";
     document.title = t("title");
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === current)));
   }
