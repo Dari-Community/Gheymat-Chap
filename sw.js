@@ -1,6 +1,6 @@
 /* قیمت‌چاپ — Service Worker for offline use */
 // Change this name whenever files change so installed apps pick up the update.
-const APP_CACHE = "gheymat-chap-app-4";
+const APP_CACHE = "gheymat-chap-app-5";
 
 // Local files: paths are relative to this file, so it works on GitHub Pages sub-paths.
 const APP_SHELL = [
@@ -63,20 +63,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Same-origin files: serve from cache, refresh in the background.
+  // Same-origin files: network first so new CSS/JS always match the new page,
+  // cached copy when offline.
   if (url.origin === self.location.origin) {
-    event.respondWith(staleWhileRevalidate(request, APP_CACHE));
+    event.respondWith(networkFirst(request, APP_CACHE));
     return;
   }
 
 });
 
-async function staleWhileRevalidate(request, cacheName) {
+async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request, { ignoreSearch: true });
-  const network = fetch(request)
-    .then((res) => { if (res && res.ok) cache.put(request, res.clone()); return res; })
-    .catch(() => null);
-  return cached || (await network) || Response.error();
+  try {
+    const res = await fetch(request, { cache: "no-cache" });
+    if (res && res.ok) cache.put(request, res.clone());
+    return res;
+  } catch (_) {
+    return (await cache.match(request, { ignoreSearch: true })) || Response.error();
+  }
 }
-

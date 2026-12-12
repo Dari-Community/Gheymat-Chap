@@ -169,6 +169,7 @@
     previewGrid.classList.toggle("hidden", total === 0);
     printButton.disabled = total === 0;
     mobileBar.classList.toggle("hidden", total === 0);
+    document.body.classList.toggle("has-print-bar", total !== 0);
     mobileCount.textContent = t("labelsCount", { n: fmt(total) });
     $("#preview-meta").textContent = total ? t("previewMeta", { n: fmt(total) }) : t("previewMetaEmpty");
     // نمایش پیش‌نمایش تا ۵۰۰ برچسب؛ مقدار اصلی برای چاپ محفوظ است.
