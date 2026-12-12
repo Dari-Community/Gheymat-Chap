@@ -1,42 +1,33 @@
 /* قیمت‌چاپ — Service Worker for offline use */
-const VERSION = "v0.1.0-1";
+const VERSION = "v0.2.0-1";
 const APP_CACHE = `gheymat-chap-app-${VERSION}`;
-const RUNTIME_CACHE = `gheymat-chap-runtime-${VERSION}`;
 
 // Local files: paths are relative to this file, so it works on GitHub Pages sub-paths.
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
+  "./i18n.js",
   "./script.js",
   "./pwa.js",
-  "./vendor/JsBarcode.all.min.js",
   "./manifest.webmanifest",
-  "./assets/dari-community-logo.png",
+  "./vendor/JsBarcode.all.min.js",
+  "./vendor/fonts/Vazirmatn-wght.woff2",
+  "./assets/gheymat-chap-mark.png",
+  "./assets/dari-community-mark.png",
   "./assets/favicon.ico",
   "./assets/favicon-16x16.png",
   "./assets/favicon-32x32.png",
   "./assets/apple-touch-icon.png",
   "./assets/android-chrome-192x192.png",
-  "./assets/android-chrome-512x512.png"
-];
-
-// Web font stylesheet, cached so the Vazirmatn font works offline after the first visit.
-const EXTERNAL = [
-  "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+  "./assets/android-chrome-512x512.png",
+  "./assets/maskable-512x512.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const appCache = await caches.open(APP_CACHE);
     await appCache.addAll(APP_SHELL);
-    const runtime = await caches.open(RUNTIME_CACHE);
-    // External files must not break install if the network is flaky.
-    await Promise.all(EXTERNAL.map((url) =>
-      fetch(url, { mode: "cors" })
-        .then((res) => res.ok && runtime.put(url, res))
-        .catch(() => {})
-    ));
     await self.skipWaiting();
   })());
 });
@@ -45,7 +36,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((key) => key.startsWith("gheymat-chap-") && key !== APP_CACHE && key !== RUNTIME_CACHE)
+      .filter((key) => key.startsWith("gheymat-chap-") && key !== APP_CACHE)
       .map((key) => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -77,10 +68,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Google Fonts: cache first, they rarely change.
-  if (["fonts.googleapis.com", "fonts.gstatic.com"].includes(url.hostname)) {
-    event.respondWith(cacheFirst(request, RUNTIME_CACHE));
-  }
 });
 
 async function staleWhileRevalidate(request, cacheName) {
@@ -92,15 +79,3 @@ async function staleWhileRevalidate(request, cacheName) {
   return cached || (await network) || Response.error();
 }
 
-async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  try {
-    const res = await fetch(request);
-    if (res && (res.ok || res.type === "opaque")) cache.put(request, res.clone());
-    return res;
-  } catch (_) {
-    return Response.error();
-  }
-}

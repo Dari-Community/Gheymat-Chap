@@ -3,141 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="ابزار ساده و رایگان ساخت و چاپ برچسب قیمت کالاها">
+    <meta name="description" content="ابزار ساده و رایگان ساخت و چاپ برچسب قیمت کالاها، به دری و پښتو">
     <title>قیمت‌چاپ | برچسب قیمت، آماده چاپ</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <meta name="theme-color" content="#171717">
+    <meta name="theme-color" content="#4f46e5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="قیمت‌چاپ">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link rel="preload" href="vendor/fonts/Vazirmatn-wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#product-name" data-i18n="skip">رفتن به فورم</a>
+
 <header class="topbar">
-    <a class="brand" href="#" aria-label="قیمت‌چاپ">
-        <img src="assets/dari-community-logo.png" alt="لوگوی دری کامیونیتی" class="brand-mark">
-        <span><strong>قیمت‌چاپ</strong><small>برچسب قیمت، آماده چاپ.</small></span>
-    </a>
-    <div class="topbar-actions">
-        <span id="offline-badge" class="offline-badge hidden">آفلاین</span>
-        <button id="install-button" class="button button-primary install-button hidden" type="button">
-            ⤓<span> نصب برنامه</span>
-        </button>
-        <span class="version">نسخه 0.1.0</span>
+    <div class="topbar-inner">
+        <a class="brand" href="./">
+            <img src="assets/gheymat-chap-mark.png" alt="" class="brand-mark" width="44" height="44">
+            <span><strong data-i18n="appName">قیمت‌چاپ</strong><small data-i18n="tagline">برچسب قیمت، آماده چاپ.</small></span>
+        </a>
+        <div class="topbar-actions">
+            <span id="offline-badge" class="offline-badge hidden" data-i18n="offline">آفلاین</span>
+            <button id="install-button" class="button button-soft install-button hidden" type="button">
+                <span aria-hidden="true">⤓</span><span class="install-text" data-i18n="install">نصب برنامه</span>
+            </button>
+            <div class="lang-switch" role="group" aria-label="زبان / ژبه">
+                <button type="button" data-lang="prs" aria-pressed="true">دری</button>
+                <button type="button" data-lang="ps" aria-pressed="false">پښتو</button>
+            </div>
+        </div>
     </div>
 </header>
 
 <main class="container">
-    <section class="intro">
-        <p class="eyebrow">ابزار رایگان برای دکان‌ها</p>
-        <h1>برچسب قیمت کالاهایت را<br><span>به‌سادگی آماده چاپ کن.</span></h1>
-        <p class="intro-copy">کالاها را اضافه کن، پیش‌نمایش بگیر و برچسب‌ها را روی کاغذ A4 چاپ کن.</p>
+    <section class="hero">
+        <div class="hero-text">
+            <p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">ابزار رایگان برای دکان‌ها</span></p>
+            <h1><span data-i18n="heroTitle1">برچسب قیمت کالاهایت را</span><br><span class="grad-text" data-i18n="heroTitle2">به‌سادگی آماده چاپ کن.</span></h1>
+            <p class="intro-copy" data-i18n="heroCopy">کالاها را اضافه کن، پیش‌نمایش بگیر و برچسب‌ها را روی کاغذ A4 چاپ کن.</p>
+            <ul class="feature-chips">
+                <li><span aria-hidden="true">✦</span><span data-i18n="chipFree">رایگان، بدون ثبت‌نام</span></li>
+                <li><span aria-hidden="true">⚡</span><span data-i18n="chipOffline">بدون انترنت کار می‌کند</span></li>
+                <li><span aria-hidden="true">▥</span><span data-i18n="chipBarcode">با بارکد</span></li>
+            </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="hero-blob"></div>
+            <div class="sample-tag">
+                <span class="sample-hole"></span>
+                <span class="sample-name" data-i18n="sampleName">چای سبز</span>
+                <span class="sample-price">۱۲۰ <small data-i18n="cur_AFN">افغانی</small></span>
+                <span class="sample-bars"></span>
+            </div>
+            <div class="sample-tag sample-tag-2">
+                <span class="sample-name" data-i18n="sampleName2">برنج</span>
+                <span class="sample-price">۸۵</span>
+            </div>
+        </div>
     </section>
 
     <section class="workspace">
         <aside class="panel editor">
             <div class="panel-heading">
-                <div><h2>افزودن کالا</h2>
-                    <p>معلومات کالا را وارد کنید.</p></div>
+                <span class="step">۱</span>
+                <div><h2 id="form-title" data-i18n="addTitle">افزودن کالا</h2>
+                    <p data-i18n="addHint">معلومات کالا را وارد کنید.</p></div>
             </div>
-            <form id="product-form">
-                <label for="product-name">نام کالا</label>
-                <input id="product-name" name="name" type="text" placeholder="مثلاً روغن خوراکی" maxlength="80"
-                       autocomplete="off" required>
-                <label for="product-price">قیمت</label>
-                <div class="price-input">
-                    <input id="product-price" name="price" inputmode="numeric" placeholder="۲۵" autocomplete="off"
-                           required>
-                    <span id="currency-suffix">افغانی</span>
+            <form id="product-form" novalidate>
+                <div class="field">
+                    <label for="product-name" data-i18n="nameLabel">نام کالا</label>
+                    <input id="product-name" name="name" type="text" data-i18n-placeholder="namePh" placeholder="مثلاً روغن خوراکی" maxlength="80" autocomplete="off" required>
                 </div>
-                <label for="product-barcode">بارکد کالا (اختیاری)</label>
-                <input
-                        id="product-barcode"
-                        name="barcode"
-                        type="text"
-                        placeholder="مثلاً 6261234567890"
-                        maxlength="80"
-                        autocomplete="off"
-                        dir="ltr"
-                >
-                <div class="form-row">
-                    <div class="field-grow">
-                        <label for="product-quantity">شمار برچسب‌ها</label>
-                        <input id="product-quantity" name="quantity" type="number" min="1" max="200" value="1" required>
+                <div class="field">
+                    <label for="product-price" data-i18n="priceLabel">قیمت</label>
+                    <div class="price-input">
+                        <input id="product-price" name="price" inputmode="numeric" placeholder="۲۵" autocomplete="off" required>
+                        <span id="currency-suffix">افغانی</span>
                     </div>
-                    <div class="field-grow">
-                        <label for="currency">واحد پول</label>
+                </div>
+                <div class="field">
+                    <label for="product-barcode" data-i18n="barcodeLabel">بارکد کالا (اختیاری)</label>
+                    <input id="product-barcode" name="barcode" type="text" data-i18n-placeholder="barcodePh" placeholder="مثلاً 6261234567890" maxlength="80" autocomplete="off" dir="ltr">
+                </div>
+                <div class="form-row">
+                    <div class="field field-grow">
+                        <label for="product-quantity" data-i18n="qtyLabel">شمار برچسب‌ها</label>
+                        <div class="stepper">
+                            <button type="button" class="stepper-btn" data-step="-1" aria-label="−">−</button>
+                            <input id="product-quantity" name="quantity" type="number" min="1" max="200" value="1" inputmode="numeric" required>
+                            <button type="button" class="stepper-btn" data-step="1" aria-label="+">+</button>
+                        </div>
+                    </div>
+                    <div class="field field-grow">
+                        <label for="currency" data-i18n="currencyLabel">واحد پول</label>
                         <select id="currency">
-                            <option value="افغانی">افغانی</option>
-                            <option value="دالر">دالر</option>
-                            <option value="تومان">تومان</option>
+                            <option value="AFN" data-i18n="cur_AFN">افغانی</option>
+                            <option value="USD" data-i18n="cur_USD">دالر</option>
+                            <option value="IRR" data-i18n="cur_IRR">تومان</option>
                         </select>
                     </div>
                 </div>
-                <button class="button button-primary button-full" id="submit-button" type="submit"><span>＋</span> افزودن
-                    کالا
+                <button class="button button-primary button-full" id="submit-button" type="submit">
+                    <span aria-hidden="true">＋</span><span id="submit-text" data-i18n="addButton">افزودن کالا</span>
                 </button>
-                <button class="button button-quiet button-full hidden" id="cancel-edit" type="button">لغو تغییرات
-                </button>
+                <button class="button button-quiet button-full hidden" id="cancel-edit" type="button" data-i18n="cancelEdit">لغو تغییرات</button>
             </form>
 
             <div class="list-heading">
-                <h2>کالاها</h2><span id="product-count" class="count">۰</span>
+                <h2 data-i18n="listTitle">کالاها</h2><span id="product-count" class="count">۰</span>
             </div>
             <div id="product-list" class="product-list"></div>
             <div id="empty-list" class="empty-state">
                 <div class="empty-icon">＋</div>
-                <strong>هنوز کالایی اضافه نشده است</strong>
-                <p>نخستین کالا را از فورم بالا اضافه کنید.</p>
+                <strong data-i18n="emptyTitle">هنوز کالایی اضافه نشده است</strong>
+                <p data-i18n="emptyHint">نخستین کالا را از فورم بالا اضافه کنید.</p>
             </div>
-            <button id="clear-all" class="button button-quiet button-full hidden" type="button">حذف همه کالاها</button>
+            <button id="clear-all" class="button button-danger-quiet button-full hidden" type="button" data-i18n="clearAll">حذف همه کالاها</button>
         </aside>
 
-        <section class="panel preview-panel">
+        <section class="panel preview-panel" id="preview">
             <div class="preview-heading">
-                <div><h2>پیش‌نمایش برچسب‌های قیمت</h2>
-                    <p id="preview-meta">برچسب‌ها در صفحه A4 تنظیم می‌شوند.</p></div>
+                <div class="panel-heading">
+                    <span class="step">۲</span>
+                    <div><h2 data-i18n="previewTitle">پیش‌نمایش برچسب‌های قیمت</h2>
+                        <p id="preview-meta">برچسب‌ها در صفحه A4 تنظیم می‌شوند.</p></div>
+                </div>
                 <button id="print-button" class="button button-primary print-button" type="button" disabled>
-                    <span>▣</span> چاپ برچسب‌ها
+                    <span aria-hidden="true">⎙</span><span data-i18n="print">چاپ برچسب‌ها</span>
                 </button>
             </div>
+
             <div class="preview-toolbar">
-                <label class="template-label" for="template">طرح برچسب</label>
-                <select id="template">
-                    <option value="classic">ساده</option>
-                    <option value="dark">سیاه</option>
-                    <option value="soft">مینیمال</option>
-                </select>
-                <span class="preview-note">اندازه: ۶۰ × ۴۰ میلی‌متر</span>
+                <span class="toolbar-label" data-i18n="templateLabel">طرح برچسب</span>
+                <div class="template-picker" id="template-picker" role="radiogroup">
+                    <button type="button" role="radio" data-template="brand"><i class="sw sw-brand"></i><span data-i18n="tpl_brand">رنگی</span></button>
+                    <button type="button" role="radio" data-template="classic"><i class="sw sw-classic"></i><span data-i18n="tpl_classic">ساده</span></button>
+                    <button type="button" role="radio" data-template="amber"><i class="sw sw-amber"></i><span data-i18n="tpl_amber">زعفرانی</span></button>
+                    <button type="button" role="radio" data-template="dark"><i class="sw sw-dark"></i><span data-i18n="tpl_dark">سیاه</span></button>
+                    <button type="button" role="radio" data-template="soft"><i class="sw sw-soft"></i><span data-i18n="tpl_soft">مینیمال</span></button>
+                </div>
+                <div class="toolbar-row">
+                    <label class="switch">
+                        <input type="checkbox" id="show-currency" checked>
+                        <span class="switch-track" aria-hidden="true"></span>
+                        <span data-i18n="showCurrency">نمایش واحد پول</span>
+                    </label>
+                    <span class="preview-note" data-i18n="sizeNote">اندازه: ۶۰ × ۴۰ میلی‌متر</span>
+                </div>
             </div>
-            <label class="currency-toggle">
-                <input type="checkbox" id="show-currency" checked>
-                نمایش واحد پول
-            </label>
+
             <div class="preview-canvas">
                 <div id="preview-grid" class="preview-grid"></div>
                 <div id="preview-empty" class="preview-empty">
-                    <div class="preview-empty-icon">▤</div>
-                    <strong>پیش‌نمایش برچسب‌ها در این‌جا نمایش داده می‌شود</strong>
-                    <p>پس از افزودن کالا، برچسب‌های آن در این‌جا نمایش داده می‌شوند.</p>
+                    <div class="preview-empty-icon"><img src="assets/gheymat-chap-mark.png" alt="" width="64" height="64"></div>
+                    <strong data-i18n="previewEmptyTitle">پیش‌نمایش برچسب‌ها در این‌جا نمایش داده می‌شود</strong>
+                    <p data-i18n="previewEmptyHint">پس از افزودن کالا، برچسب‌های آن در این‌جا نمایش داده می‌شوند.</p>
                 </div>
             </div>
-            <div class="print-hint"><span>ⓘ</span> برای چاپ با اندازه درست، مقیاس چاپ را روی ۱۰۰٪ تنظیم کنید.</div>
+            <div class="print-hint"><span aria-hidden="true">ⓘ</span><span data-i18n="printHint">برای چاپ با اندازه درست، مقیاس چاپ را روی ۱۰۰٪ تنظیم کنید.</span></div>
         </section>
     </section>
-    <footer><span>قیمت‌چاپ · رایگان و بدون نیاز به ثبت‌نام</span><span>معلومات فقط در مرورگر شما ذخیره می‌شود.</span>
+
+    <footer class="site-footer">
+        <a class="community-card" href="https://github.com/Dari-Community" target="_blank" rel="noopener">
+            <img src="assets/dari-community-mark.png" alt="لوگوی دری کامیونیتی" width="48" height="48">
+            <span>
+                <small data-i18n="madeBy">یک پروژهٔ متن‌باز از</small>
+                <strong data-i18n="community">دری کامیونیتی</strong>
+            </span>
+            <span class="arrow" aria-hidden="true">↖</span>
+        </a>
+        <div class="footer-meta">
+            <span data-i18n="footer1">قیمت‌چاپ · رایگان و بدون نیاز به ثبت‌نام</span>
+            <span data-i18n="footer2">معلومات فقط در مرورگر شما ذخیره می‌شود.</span>
+            <span class="version"><span data-i18n="version">نسخه</span> 0.2.0</span>
+        </div>
     </footer>
 </main>
+
+<div class="mobile-print-bar hidden" id="mobile-print-bar">
+    <span id="mobile-count"></span>
+    <button id="print-button-mobile" class="button button-primary" type="button">
+        <span aria-hidden="true">⎙</span><span data-i18n="print">چاپ برچسب‌ها</span>
+    </button>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/JsBarcode.all.min.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 <script src="pwa.js"></script>
 </body>
