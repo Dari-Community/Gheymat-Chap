@@ -86,7 +86,7 @@ python3 -m http.server 8000
 
 ## جواز استفاده (License)
 
-`DCRUL-1.0` — جزئیات در فایل [LICENSE](LICENSE).
+`LCRUL-1.0` — جزئیات در فایل [LICENSE](LICENSE).
 
 ---
 
