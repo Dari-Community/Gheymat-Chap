@@ -134,10 +134,10 @@
     }
     label.append(name, priceRow);
 
-    // لوگوی واترمارک دری کامیونیتی
+    // لوگوی واترمارک لعل کامیونیتی
     const watermark = document.createElement("img");
     watermark.className = "label-watermark";
-    watermark.src = "assets/dari-community-mark.png";
+    watermark.src = "assets/laal-community-mark.png";
     watermark.alt = "";
     watermark.setAttribute("aria-hidden", "true");
     label.append(watermark);

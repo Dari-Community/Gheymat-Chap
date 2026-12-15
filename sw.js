@@ -1,6 +1,6 @@
 /* قیمت‌چاپ — Service Worker for offline use */
 // Change this name whenever files change so installed apps pick up the update.
-const APP_CACHE = "gheymat-chap-app-5";
+const APP_CACHE = "gheymat-chap-app-6";
 
 // Local files: paths are relative to this file, so it works on GitHub Pages sub-paths.
 const APP_SHELL = [
@@ -15,7 +15,7 @@ const APP_SHELL = [
   "./vendor/fonts/Vazirmatn-wght.woff2",
   "./assets/gheymat-chap-mark.png",
   "./assets/gheymat-chap-logo.svg",
-  "./assets/dari-community-mark.png",
+  "./assets/laal-community-mark.png",
   "./assets/favicon.ico",
   "./assets/favicon-16x16.png",
   "./assets/favicon-32x32.png",
